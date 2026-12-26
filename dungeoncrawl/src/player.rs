@@ -1,5 +1,5 @@
-use crate::prelude::*;
 use crate::camera::Camera;
+use crate::prelude::*;
 
 pub struct Player {
     pub position: Point,
