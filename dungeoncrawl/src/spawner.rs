@@ -1,7 +1,4 @@
-use crate::{
-    components::{Player, Render},
-    prelude::*,
-};
+use crate::prelude::*;
 
 pub fn spawn_player(ecs: &mut World, pos: Point) {
     ecs.push((

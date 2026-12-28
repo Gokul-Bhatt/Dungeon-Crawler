@@ -1,0 +1,10 @@
+C:\Users\asus\Desktop\Dungeon-Crawler\dungeoncrawl\target\debug\deps\crc32fast-41c02935207e5038.d: C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\lib.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\baseline.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\combine.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\specialized\mod.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\table.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\specialized\pclmulqdq.rs
+
+C:\Users\asus\Desktop\Dungeon-Crawler\dungeoncrawl\target\debug\deps\libcrc32fast-41c02935207e5038.rmeta: C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\lib.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\baseline.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\combine.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\specialized\mod.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\table.rs C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\specialized\pclmulqdq.rs
+
+C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\lib.rs:
+C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\baseline.rs:
+C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\combine.rs:
+C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\specialized\mod.rs:
+C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\table.rs:
+C:\Users\asus\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\crc32fast-1.5.6\src\specialized\pclmulqdq.rs:
