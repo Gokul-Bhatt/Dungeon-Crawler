@@ -1,7 +1,6 @@
 mod player_input;
 mod map_render;
 mod entity_render;
-// mod collisions;
 mod collisions;
 
 

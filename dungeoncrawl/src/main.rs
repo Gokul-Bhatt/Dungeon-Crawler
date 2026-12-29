@@ -95,18 +95,3 @@ fn main() -> BError {
 }
 
 
-// fn main() -> BError {
-//     let context = BTermBuilder::simple80x50()
-//         .build()?;
-
-//     let mut scheduler = Schedule::builder()
-//         .add_system(player_input::player_input_system())
-//         .build();
-
-//     let mut ecs = World::default();
-//     let mut resources = Resources::default();
-
-//     scheduler.execute(&mut ecs, &mut resources);
-
-//     main_loop(context, State::new())
-// }
