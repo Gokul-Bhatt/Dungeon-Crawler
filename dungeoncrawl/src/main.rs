@@ -1,4 +1,3 @@
-
 #![warn(clippy::pedantic)]
 
 mod camera;
@@ -7,6 +6,7 @@ mod map;
 mod map_builder;
 mod spawner;
 mod systems;
+mod turn_state;
 
 mod prelude {
     pub use bracket_lib::prelude::*;
@@ -25,7 +25,7 @@ mod prelude {
     pub use crate::map_builder::*;
     pub use crate::spawner::*;
     pub use crate::systems::*;
-
+    pub use crate::turn_state::*;
 }
 
 use prelude::*;
@@ -33,7 +33,10 @@ use prelude::*;
 struct State {
     ecs: World,
     resources: Resources,
-    systems: Schedule,
+    // systems: Schedule,
+    input_systems: Schedule,
+    player_systems: Schedule,
+    monster_systems: Schedule,
 }
 
 impl State {
@@ -55,11 +58,13 @@ impl State {
             .for_each(|pos| spawn_monster(&mut ecs, &mut rng, pos));
 
         resources.insert(map_builder.map);
-
+        resources.insert(TurnState::AwaitingInput);
         Self {
             ecs,
             resources,
-            systems: build_scheduler(),
+            input_systems: build_input_scheduler(),
+            player_systems: build_player_scheduler(),
+            monster_systems: build_monster_scheduler(),
         }
     }
 }
@@ -74,7 +79,24 @@ impl GameState for State {
 
         self.resources.insert(ctx.key);
 
-        self.systems.execute(&mut self.ecs, &mut self.resources);
+        let current_state = self.resources.get::<TurnState>().unwrap().clone();
+
+        match current_state {
+            TurnState::AwaitingInput => {
+                self.input_systems
+                    .execute(&mut self.ecs, &mut self.resources);
+            }
+
+            TurnState::PlayerTurn => {
+                self.player_systems
+                    .execute(&mut self.ecs, &mut self.resources);
+            }
+
+            TurnState::MonsterTurn => {
+                self.monster_systems
+                    .execute(&mut self.ecs, &mut self.resources);
+            }
+        }
 
         render_draw_buffer(ctx).expect("Render error");
     }
@@ -84,7 +106,7 @@ fn main() -> BError {
         .with_title("Dungeon Crawler")
         .with_fps_cap(30.0)
         .with_dimensions(DISPLAY_WIDTH, DISPLAY_HEIGHT) // (2)
-        .with_tile_dimensions(32, 32) // (3)
+        .with_tile_dimensions(25, 25) // (3)
         .with_resource_path("resources/") // (4)
         .with_font("dungeonfont.png", 32, 32) // (5)
         .with_simple_console(DISPLAY_WIDTH, DISPLAY_HEIGHT, "dungeonfont.png") // (6)
@@ -93,5 +115,3 @@ fn main() -> BError {
 
     main_loop(context, State::new())
 }
-
-
