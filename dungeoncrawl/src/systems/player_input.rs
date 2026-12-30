@@ -20,8 +20,7 @@ pub fn player_input(
             _ => Point::new(0, 0),
         };
 
-        let mut players =
-            <(Entity, &Point)>::query().filter(component::<Player>());
+        let mut players = <(Entity, &Point)>::query().filter(component::<Player>());
 
         let (player_entity, destination) = players
             .iter(ecs)
@@ -31,8 +30,7 @@ pub fn player_input(
         let mut did_something = false;
 
         if delta.x != 0 || delta.y != 0 {
-            let mut enemies =
-                <(Entity, &Point)>::query().filter(component::<Enemy>());
+            let mut enemies = <(Entity, &Point)>::query().filter(component::<Enemy>());
 
             let mut hit_something = false;
 
@@ -71,8 +69,7 @@ pub fn player_input(
                 .unwrap()
                 .get_component_mut::<Health>()
             {
-                health.current =
-                    i32::min(health.max, health.current + 1);
+                health.current = i32::min(health.max, health.current + 1);
             }
         }
 
