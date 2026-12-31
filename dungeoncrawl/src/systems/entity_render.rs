@@ -2,8 +2,12 @@ use crate::prelude::*;
 #[system]
 #[read_component(Point)]
 #[read_component(Render)]
-pub fn entity_render(ecs: &SubWorld, #[resource] camera: &Camera) {
+#[read_component(FieldOfView)]
+#[read_component(Player)]
+pub fn entity_render(#[resource] camera: &Camera, ecs: &SubWorld) {
     let mut draw_batch = DrawBatch::new();
+    let mut renderables = <(&Point, &Render)>::query();
+    let mut fov = <&FieldOfView>::query().filter(component::<Player>());
     draw_batch.target(1);
     let offset = Point::new(camera.left_x, camera.top_y);
     <(&Point, &Render)>::query()
