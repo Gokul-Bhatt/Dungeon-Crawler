@@ -1,4 +1,3 @@
-
 use crate::prelude::*;
 
 #[system]
@@ -32,11 +31,7 @@ pub fn map_render(ecs: &SubWorld, #[resource] map: &Map, #[resource] camera: &Ca
                     TileType::Wall => to_cp437('#'),
                 };
 
-                draw_batch.set(
-                    pt - offset,
-                    ColorPair::new(tint, BLACK),
-                    glyph,
-                );
+                draw_batch.set(pt - offset, ColorPair::new(tint, BLACK), glyph);
             }
         }
     }
