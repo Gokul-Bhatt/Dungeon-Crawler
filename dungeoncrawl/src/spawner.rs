@@ -82,7 +82,7 @@ pub fn spawn_magic_mapper(ecs: &mut World, pos: Point) {
             glyph: to_cp437('{'),
         },
         Name("Dungeon Map".to_string()),
-        providesdungeonMap {},
+        ProvidesDungeonMap,
     ));
 }
 
